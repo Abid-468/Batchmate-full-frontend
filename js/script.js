@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var API_BASE = "http://localhost:5000";
+  var API_BASE = "http://localhost:5001";
   var TOKEN_KEY = "alumni_jwt";
 
   var students = [];
@@ -54,12 +54,7 @@
       name = strOrDash(r.email);
     }
 
-    var img =
-      r.image ||
-      r.photo ||
-      r.avatar ||
-      r.picture ||
-      "";
+    var img = r.image || r.photo || r.avatar || r.picture || "";
     if (!img) {
       img =
         "https://i.pravatar.cc/400?u=" +
@@ -208,7 +203,9 @@
         studentsGridEl.innerHTML = "";
         var p401 = document.createElement("p");
         p401.className = "no-results";
-        p401.appendChild(document.createTextNode("Your session has expired. Please "));
+        p401.appendChild(
+          document.createTextNode("Your session has expired. Please "),
+        );
         var a401 = document.createElement("a");
         a401.href = "login.html";
         a401.textContent = "log in again";
@@ -245,7 +242,7 @@
       lastFilteredStudents = [];
       setSearchSectionVisible(false);
       showDirectoryError(
-        "Could not reach the server. Make sure it is running, then refresh this page."
+        "Could not reach the server. Make sure it is running, then refresh this page.",
       );
     }
   }
@@ -411,7 +408,10 @@
 
     // Set quick info grid
     setModalText("modal-company", student.company);
-    setModalText("modal-current-location", student.currentLocation || student.city);
+    setModalText(
+      "modal-current-location",
+      student.currentLocation || student.city,
+    );
     setModalText("modal-hometown", student.hometown);
     setModalText("modal-blood-group", student.bloodGroup);
     setModalText("modal-phone", student.phone);
