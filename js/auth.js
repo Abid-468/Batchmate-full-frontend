@@ -5,8 +5,9 @@
 (function () {
   "use strict";
 
-  var API_BASE = "http://localhost:5001";
-  var TOKEN_KEY = "alumni_jwt";
+  var API_BASE =
+    (window.BATCHMATE_CONFIG && window.BATCHMATE_CONFIG.API_BASE_URL) ||
+    "http://localhost:5001";
 
   function ensureFeedbackEl(form) {
     var el = form.querySelector("[data-auth-feedback]");
@@ -120,6 +121,7 @@
     try {
       var res = await fetch(API_BASE + "/api/users/register", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -182,6 +184,7 @@
     try {
       var res = await fetch(API_BASE + "/api/users/login", {
         method: "POST",
+        credentials: "include",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -203,17 +206,6 @@
         return;
       }
 
-      var token = extractToken(data);
-      if (!token) {
-        showFeedback(
-          form,
-          "Login succeeded but no authentication token was returned.",
-          "error",
-        );
-        return;
-      }
-
-      localStorage.setItem(TOKEN_KEY, token);
       window.location.href = "index.html";
     } catch (err) {
       showFeedback(
